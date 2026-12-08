@@ -43,12 +43,16 @@
   </script>
   <style>
     body {
-      background-color: #f5f4f7;
+      background: linear-gradient(180deg, #f5f4f7 0%, #ede9f2 100%);
       color: #3f354c;
       font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
     }
     .card-shadow {
-      box-shadow: 0 10px 25px -5px rgba(138, 123, 155, 0.15), 0 8px 10px -6px rgba(138, 123, 155, 0.1);
+      box-shadow: 0 12px 28px -8px rgba(110, 95, 128, 0.16), 0 4px 12px -4px rgba(138, 123, 155, 0.1);
+    }
+    .soft-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -69,27 +73,35 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Navigation Header -->
-  <header class="bg-morandi-500 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+  <header class="bg-morandi-500/95 backdrop-blur-md text-white shadow-lg border-b border-morandi-400/40 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center space-x-3">
-        <i class="fa-solid font-bold text-2xl fa-language text-morandi-100"></i>
-        <h1 class="text-xl font-bold tracking-wide">日語學習與測驗系統</h1>
+        <div class="w-10 h-10 rounded-xl bg-morandi-600/80 border border-morandi-300/40 flex items-center justify-center shadow-inner">
+          <i class="fa-solid fa-language text-xl text-morandi-100"></i>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-wide">日語學習與測驗系統</h1>
+          <p class="text-[11px] text-morandi-100/90 hidden sm:block">Morandi Kana · Vocab · Lesson 1 · Mock Exam</p>
+        </div>
       </div>
       
       <!-- Nav Tabs -->
-      <nav class="flex flex-wrap space-x-1 mt-2 sm:mt-0 text-sm font-medium">
-        <button onclick="switchTab('kana')" id="tab-kana" class="px-3 py-2 rounded-lg transition duration-200 hover:bg-morandi-600 bg-morandi-600 font-bold">
-          <i class="fa-solid fa-clock mr-1"></i>50音倒數
+      <nav class="flex flex-wrap gap-1.5 text-sm font-medium">
+        <button onclick="switchTab('kana')" id="tab-kana" class="px-3.5 py-2 rounded-xl transition duration-200 hover:bg-morandi-600 bg-morandi-600 font-bold shadow-sm">
+          <i class="fa-solid fa-clock mr-1.5"></i>50音倒數
         </button>
-        <button onclick="switchTab('vocab')" id="tab-vocab" class="px-3 py-2 rounded-lg transition duration-200 hover:bg-morandi-600">
-          <i class="fa-solid fa-book-open mr-1"></i>單字學習
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="px-3.5 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
+          <i class="fa-solid fa-book-open mr-1.5"></i>單字學習
         </button>
-        <button onclick="switchTab('exam')" id="tab-exam" class="px-3 py-2 rounded-lg transition duration-200 hover:bg-morandi-600">
-          <i class="fa-solid fa-file-pen mr-1"></i>模擬考試
+        <button onclick="switchTab('lesson1')" id="tab-lesson1" class="px-3.5 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
+          <i class="fa-solid fa-chalkboard-user mr-1.5"></i>第一課講義
         </button>
-        <button onclick="switchTab('errors')" id="tab-errors" class="px-3 py-2 rounded-lg transition duration-200 hover:bg-morandi-600 relative">
-          <i class="fa-solid fa-bookmark mr-1"></i>錯題本
-          <span id="error-badge" class="hidden absolute -top-1 -right-1 bg-accent-rose text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        <button onclick="switchTab('exam')" id="tab-exam" class="px-3.5 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
+          <i class="fa-solid fa-file-pen mr-1.5"></i>模擬考試
+        </button>
+        <button onclick="switchTab('errors')" id="tab-errors" class="px-3.5 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80 relative">
+          <i class="fa-solid fa-bookmark mr-1.5"></i>錯題本
+          <span id="error-badge" class="hidden absolute -top-1 -right-1 bg-accent-rose text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
         </button>
       </nav>
     </div>
@@ -100,12 +112,14 @@
 
     <!-- TAB 1: 50音隨機倒數測驗 -->
     <section id="sec-kana" class="tab-content">
-      <div class="max-w-xl mx-auto bg-white rounded-2xl p-6 md:p-8 card-shadow border border-morandi-100 text-center">
-        <div class="flex justify-between items-center mb-6">
-          <h2 class="text-2xl font-bold text-morandi-800"><i class="fa-solid fa-stopwatch text-morandi-500 mr-2"></i>50音閃卡測驗</h2>
-          <div class="flex items-center space-x-2 text-sm text-morandi-600 bg-morandi-50 px-3 py-1.5 rounded-lg border border-morandi-200">
+      <div class="max-w-xl mx-auto soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80 text-center">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+          <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
+            <i class="fa-solid fa-stopwatch text-morandi-500 mr-2.5"></i>50音閃卡測驗
+          </h2>
+          <div class="flex items-center space-x-2 text-sm text-morandi-700 bg-morandi-100/80 px-3.5 py-1.5 rounded-xl border border-morandi-200">
             <label for="timer-setting" class="font-medium">倒數秒數：</label>
-            <select id="timer-setting" onchange="resetKanaQuiz()" class="bg-white border border-morandi-300 rounded px-2 py-0.5 focus:outline-none focus:border-morandi-500">
+            <select id="timer-setting" onchange="resetKanaQuiz()" class="bg-white border border-morandi-300 rounded-lg px-2 py-0.5 text-morandi-800 font-medium focus:outline-none focus:border-morandi-500">
               <option value="5">5 秒</option>
               <option value="10" selected>10 秒</option>
               <option value="15">15 秒</option>
@@ -114,7 +128,7 @@
         </div>
 
         <!-- 選擇範圍 -->
-        <div class="flex justify-center space-x-4 mb-6">
+        <div class="flex flex-wrap justify-center gap-4 mb-6 bg-morandi-50/90 py-2.5 px-4 rounded-2xl border border-morandi-100">
           <label class="inline-flex items-center cursor-pointer">
             <input type="radio" name="kana-type" value="hiragana" checked onchange="resetKanaQuiz()" class="text-morandi-500 focus:ring-morandi-400">
             <span class="ml-2 text-morandi-700 font-medium">平假名 (あ)</span>
@@ -130,27 +144,27 @@
         </div>
 
         <!-- 卡片區域 -->
-        <div class="bg-morandi-50 border-2 border-morandi-200 rounded-2xl p-8 my-4 relative min-h-[220px] flex flex-col justify-center items-center overflow-hidden">
+        <div class="bg-gradient-to-b from-morandi-50 to-morandi-100/60 border-2 border-morandi-200 rounded-3xl p-8 my-4 relative min-h-[230px] flex flex-col justify-center items-center overflow-hidden shadow-inner">
           <div class="absolute top-0 left-0 right-0 h-2 bg-morandi-200">
             <div id="kana-progress" class="h-full bg-morandi-500 progress-bar-fill" style="width: 100%;"></div>
           </div>
 
           <div id="kana-display" class="text-7xl font-bold text-morandi-800 my-4 tracking-wider">あ</div>
-          <button onclick="playCurrentKanaAudio()" class="text-morandi-500 hover:text-morandi-700 transition mb-2">
-            <i class="fa-solid fa-volume-high text-xl"></i>
+          <button onclick="playCurrentKanaAudio()" class="w-10 h-10 rounded-full bg-white/90 border border-morandi-200 text-morandi-600 hover:bg-morandi-500 hover:text-white transition shadow-sm mb-2 flex items-center justify-center">
+            <i class="fa-solid fa-volume-high text-base"></i>
           </button>
 
           <div id="romaji-display" class="mt-2 h-10 flex items-center justify-center">
-            <span class="text-2xl font-semibold text-accent-rose opacity-0 transition-opacity duration-300" id="romaji-text">a</span>
+            <span class="text-2xl font-bold text-accent-rose opacity-0 transition-opacity duration-300 tracking-wide" id="romaji-text">a</span>
           </div>
         </div>
 
         <!-- 控制按鈕 -->
-        <div class="mt-6 flex justify-center space-x-4">
-          <button id="btn-show-romaji" onclick="showRomajiNow()" class="px-5 py-2.5 bg-morandi-200 text-morandi-800 font-medium rounded-xl hover:bg-morandi-300 transition">
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button id="btn-show-romaji" onclick="showRomajiNow()" class="px-5 py-2.5 bg-morandi-200/90 text-morandi-800 font-semibold rounded-xl hover:bg-morandi-300 transition shadow-sm">
             提前顯示拼音
           </button>
-          <button onclick="nextKanaCard()" class="px-6 py-2.5 bg-morandi-500 text-white font-medium rounded-xl hover:bg-morandi-600 transition flex items-center shadow-md">
+          <button onclick="nextKanaCard()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition flex items-center shadow-md">
             下一題 <i class="fa-solid fa-arrow-right ml-2"></i>
           </button>
         </div>
@@ -159,20 +173,20 @@
 
     <!-- TAB 2: 單字學習與測驗 -->
     <section id="sec-vocab" class="tab-content hidden">
-      <div class="bg-white rounded-2xl p-5 card-shadow border border-morandi-100 mb-6">
+      <div class="soft-panel rounded-2xl p-5 card-shadow border border-morandi-200/80 mb-6">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div class="flex space-x-2 border-b sm:border-b-0 pb-2 sm:pb-0 w-full sm:w-auto overflow-x-auto">
-            <button onclick="setVocabSubMode('learn')" id="subtab-learn" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition">
-              <i class="fa-solid fa-graduation-cap mr-1"></i>單字卡瀏覽
+          <div class="flex space-x-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+            <button onclick="setVocabSubMode('learn')" id="subtab-learn" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition shadow-sm whitespace-nowrap">
+              <i class="fa-solid fa-graduation-cap mr-1.5"></i>單字卡瀏覽
             </button>
-            <button onclick="setVocabSubMode('quiz')" id="subtab-quiz" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition">
-              <i class="fa-solid fa-pen-to-square mr-1"></i>互動測驗
+            <button onclick="setVocabSubMode('quiz')" id="subtab-quiz" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition whitespace-nowrap">
+              <i class="fa-solid fa-pen-to-square mr-1.5"></i>互動測驗
             </button>
           </div>
 
           <div class="flex items-center space-x-2 w-full sm:w-auto">
             <label for="vocab-category" class="text-sm font-medium text-morandi-700 whitespace-nowrap">單字範圍：</label>
-            <select id="vocab-category" onchange="filterVocabList()" class="w-full sm:w-auto bg-morandi-50 border border-morandi-200 rounded-lg px-3 py-1.5 text-sm text-morandi-800 focus:outline-none focus:border-morandi-500">
+            <select id="vocab-category" onchange="filterVocabList()" class="w-full sm:w-auto bg-morandi-50 border border-morandi-200 rounded-xl px-3 py-1.5 text-sm text-morandi-800 font-medium focus:outline-none focus:border-morandi-500">
               <option value="all">全部單字 (80+)</option>
               <option value="p15">1~50 圖檔單字 (講義P15)</option>
               <option value="p28">音近中文單字 (講義P28)</option>
@@ -186,136 +200,287 @@
       <div id="vocab-learn-view" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
 
       <!-- 子頁面：單字互動測驗 -->
-      <div id="vocab-quiz-view" class="hidden max-w-2xl mx-auto bg-white rounded-2xl p-6 md:p-8 card-shadow border border-morandi-100">
+      <div id="vocab-quiz-view" class="hidden max-w-2xl mx-auto soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
         <div class="flex justify-between items-center mb-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-morandi-500 bg-morandi-100 px-3 py-1 rounded-full" id="quiz-count-label">第 1 / 10 題</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-morandi-600 bg-morandi-100 px-3.5 py-1 rounded-full border border-morandi-200" id="quiz-count-label">第 1 / 10 題</span>
           <div class="flex items-center space-x-3">
-            <span class="text-sm font-semibold text-accent-rose" id="quiz-score-label">得分: 0</span>
-            <button onclick="startVocabQuiz()" class="text-xs text-morandi-500 hover:text-morandi-700 font-bold underline">重新出題</button>
+            <span class="text-sm font-bold text-accent-rose" id="quiz-score-label">得分: 0</span>
+            <button onclick="startVocabQuiz()" class="text-xs text-morandi-600 hover:text-morandi-800 font-bold underline">重新出題</button>
           </div>
         </div>
 
-        <div class="bg-morandi-50 border border-morandi-200 rounded-xl p-6 text-center mb-6">
+        <div class="bg-morandi-50 border border-morandi-200 rounded-2xl p-6 text-center mb-6">
           <div class="text-sm text-morandi-500 font-medium mb-1" id="quiz-prompt">請選擇正確的日文拼音</div>
           <div class="text-3xl font-bold text-morandi-800 mb-2" id="quiz-question-main">赤・紅</div>
-          <button onclick="playQuizQuestionAudio()" class="text-morandi-500 hover:text-morandi-700 text-lg">
-            <i class="fa-solid fa-volume-high"></i>
+          <button onclick="playQuizQuestionAudio()" class="w-9 h-9 rounded-full bg-white border border-morandi-200 text-morandi-500 hover:bg-morandi-500 hover:text-white transition inline-flex items-center justify-center">
+            <i class="fa-solid fa-volume-high text-sm"></i>
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="quiz-options-container"></div>
-        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-center font-medium mb-4"></div>
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-center font-medium mb-4"></div>
 
-        <button id="btn-next-vocab-quiz" onclick="nextVocabQuizQuestion()" class="hidden w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">
+        <button id="btn-next-vocab-quiz" onclick="nextVocabQuizQuestion()" class="hidden w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">
           下一題
         </button>
       </div>
     </section>
 
-    <!-- TAB 3: 模擬考試 (大題 I, II, III, IV) -->
+    <!-- TAB 3: 第一課完整講義 -->
+    <section id="sec-lesson1" class="tab-content hidden">
+      <div class="soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80 space-y-7">
+        <div class="border-b border-morandi-200 pb-4">
+          <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
+            <i class="fa-solid fa-book-bookmark text-morandi-500 mr-2.5"></i>改訂大家日本語 第1課 完整講義整理
+          </h2>
+          <p class="text-sm text-morandi-600 mt-1">包含基本句型、否定/疑問句、副詞強調、對話禮儀、所屬「の」與「も」、自我介紹、時代/大學/星座及第2課衔接。</p>
+        </div>
+
+        <!-- 1. 基本句型 Aは Bです -->
+        <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
+          <h3 class="text-lg font-bold text-morandi-800 flex items-center">
+            <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">1</span>
+            A（名詞1）は B（名詞2 或 形容詞）です
+          </h3>
+          <p class="text-sm text-morandi-700 leading-relaxed">
+            「A是B」的意思。助詞 <span class="font-bold text-morandi-600">は</span> 表示主題，<strong>唸作「わ (wa)」</strong>；<span class="font-bold text-morandi-600">です</span> 表示判斷、斷定與禮貌。
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            <div class="bg-white p-3.5 rounded-xl border border-morandi-200/70 flex justify-between items-center shadow-sm">
+              <div>
+                <div class="font-bold text-morandi-800">わたしは たいわんじんです。</div>
+                <div class="text-xs text-morandi-500 mt-0.5">私は台湾人です。（Watashi wa Taiwan jin desu）— 我是台灣人</div>
+              </div>
+              <button onclick="speakJapanese('わたしは たいわんじんです。')" class="w-8 h-8 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-morandi-200/70 flex justify-between items-center shadow-sm">
+              <div>
+                <div class="font-bold text-morandi-800">せんせいは にほんじんです。</div>
+                <div class="text-xs text-morandi-500 mt-0.5">先生は日本人です。（Sensei wa nihonjin desu）— 老師是日本人</div>
+              </div>
+              <button onclick="speakJapanese('せんせいは にほんじんです。')" class="w-8 h-8 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-morandi-200/70 flex justify-between items-center shadow-sm">
+              <div>
+                <div class="font-bold text-morandi-800">わたしは かいしゃいんです。</div>
+                <div class="text-xs text-morandi-500 mt-0.5">私は会社員です。（Watashi wa kaishain desu）— 我是公司員工</div>
+              </div>
+              <button onclick="speakJapanese('わたしは かいしゃいんです。')" class="w-8 h-8 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-morandi-200/70 flex justify-between items-center shadow-sm">
+              <div>
+                <div class="font-bold text-morandi-800">にほんごは おもしろいです。</div>
+                <div class="text-xs text-morandi-500 mt-0.5">日本語は面白いです。（Nihongo wa omoshiroi desu）— 日文很有趣</div>
+              </div>
+              <button onclick="speakJapanese('にほんごは おもしろいです。')" class="w-8 h-8 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 形容詞強調、形容詞否定與名詞否定 -->
+        <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-4">
+          <h3 class="text-lg font-bold text-morandi-800 flex items-center">
+            <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">2</span>
+            強調副詞、形容詞否定（〜くない）與名詞否定（〜ではありません / じゃありません）
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-2 shadow-sm">
+              <div class="font-bold text-morandi-800">程度副詞與口語強調</div>
+              <p class="text-xs text-morandi-600 leading-relaxed">標準：<strong>ほんとうに</strong>（真的）、<strong>とても・すごく</strong>（非常）、<strong>いちばん</strong>（最）。</p>
+              <p class="text-xs text-morandi-600 leading-relaxed">網路/口語強調（正式場合少用）：<strong>むちゃくちゃ（むっちゃ）</strong>、<strong>めちゃくちゃ（めっちゃ）</strong>、<strong>激（げき・げきちょう）</strong>、<strong>絶対（ぜったい）</strong>、<strong>すげえ</strong>、<strong>まじ（マジ）</strong>、<strong>がち（ガチ）</strong>。</p>
+              <p class="text-xs text-morandi-700 bg-morandi-50 p-2.5 rounded-lg border border-morandi-100 leading-relaxed">
+                例：にほんごは ほんとうに おもしろいです（日文真的有趣）／ ガチきもいオトコ（超噁心男生）／ 超うるせえオンナ（超吵女生）／ 激ウマ台湾（超美食台灣）／ めちゃカワ少女（太可愛少女）。
+              </p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-2 shadow-sm">
+              <div class="font-bold text-morandi-800">否定句型整理</div>
+              <p class="text-xs text-morandi-600 leading-relaxed"><strong>形容詞否定</strong>：語尾「い」改「くない」。例：かわいい → かわいくない（かのじょは かわいくないです）／ おいしい → おいしくない（しおらーめんは おいしくないです）。</p>
+              <p class="text-xs text-morandi-600 leading-relaxed"><strong>名詞否定</strong>：「です」改「ではありません」或口語「じゃありません」，也可改「ではないです / じゃないです」。例：わたしは せんせいでは（じゃ）ありません／ わたしは にほんじんではありません。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 疑問句「か」與對話文化 -->
+        <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
+          <h3 class="text-lg font-bold text-morandi-800 flex items-center">
+            <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">3</span>
+            疑問句「〜か」、回答與跨文化交流提醒
+          </h3>
+          <p class="text-sm text-morandi-700 leading-relaxed">
+            句尾加終助詞 <span class="font-bold text-morandi-600">か</span> 構成疑問句（〜嗎？）。肯定用「はい」、否定用「いいえ」。對方說的話完全正確時可用「<strong>はい、そうです</strong>」。
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-morandi-700">
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1.5 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">對話與簡答範例</div>
+              <div>Q: せんせいは たいわんじんですか？</div>
+              <div>A: はい、わたしは たいわんじんです。／ いいえ、わたしは たいわんじんでは（じゃ）ありません。</div>
+              <div>Q: せんせいは とうきょうじんですか？ → いいえ、かんさいじんです。（或直接說 かんさいじんです）</div>
+              <div>Q: にほんの せいふくは かわいいですか？ → だいすきです（超喜歡）／ だいきらいです（超討厭）／ まあまあです（還好）</div>
+              <div>Q: たいわんの けっこんは むずかしいですか？ → そうですね（沒錯）／ かんたんです（簡單）</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1.5 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">與日本人交流小提醒</div>
+              <p>日本人對外國人可能較謹慎或怕生（警戒心が強い・人見知りをする）。在台灣想禮貌問是否為日本人，建議說：</p>
+              <p class="font-bold text-morandi-600 bg-morandi-50 p-2 rounded-lg">「あの……、にほんのかたですかでしょうか？」</p>
+              <p>初次見面避免一開始就問 LINE、電話或急著交換名片，可自然聊「そうですか。きゅうふんは どうですか？」</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 「の」、「も」、敬稱與年齡 -->
+        <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
+          <h3 class="text-lg font-bold text-morandi-800 flex items-center">
+            <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">4</span>
+            「の」（所屬/身分）、 「も」（也）、敬稱與年齡
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-morandi-700">
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1.5 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">人稱、所屬「の」與「も」</div>
+              <p><strong>あのひと</strong>（那個人，後接名詞）；較客氣說法：<strong>あのかた</strong>、<strong>どなた</strong>（誰）。</p>
+              <p><strong>の</strong>：表示組織/群體身分。例：かれは ひたち（HITACHI）の しゃいんです／ かのじょは 〜だいがくすいこうぶの がくせいです。</p>
+              <p><strong>も</strong>：表示「也」。例：すずきいちろうは にほんじんです。あらし（ARASHI）の さくらいしょうも にほんじんです。</p>
+              <p><strong>さん</strong>：加在他人或第三者姓氏後表敬意，不可加在自己姓氏後。</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1.5 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">年齡詢問與自我介紹句型</div>
+              <p><strong>なんさいですか？</strong>（幾歲？）／ 較客氣：<strong>おいくつですか？</strong>。例：たろうちゃんは おいくつですか？ → きゅうさいです。</p>
+              <p><strong>自我介紹</strong>：はじめまして。（なまえ）です。たいわんじんです。〜だいがくの がくせいです（或 かいしゃいん／こうむいん）。にほんの すしが すきです。せいざは かにざです。どうぞよろしく おねがいします。</p>
+              <p><strong>時代名稱</strong>：明治(1868~1912)、大正(1912~1926)、昭和(1926~1989)、平成(1989~2019)、令和(2019~) ＋（数字）ねんうまれです。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 大學、星座與第2課衔接 -->
+        <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
+          <h3 class="text-lg font-bold text-morandi-800 flex items-center">
+            <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">5</span>
+            大學名稱、星座（せいざ）與第2課「これ・それ・あれ」
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-morandi-700">
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">大學相關詞彙</div>
+              <p>こくりつ（國立）、しりつ（私立）、こうりつ（公立）、けんりつ（縣立）。</p>
+              <p>ちゅうおう（中央）、とうかい（東海）、たいぺい、たいちゅう（台中）、たかお（高雄）、かがく（科學）、ちゅうざん（中山）、ちゅうげん（中原）、せいこう（成功）、たいとう（台東）、ぎじゅつ（技術，勿唸ぎじょつ）、ようめい（陽明）、せいか（清華）、こうつう（交通）、ちゅうごくぶんか（中國文化）、たん（淡江）、げんち（元智）。</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">十二星座（せいざ）</div>
+              <p>やぎざ（魔羯）、みずがめざ（水瓶）、うおざ（雙魚）、おひつじざ（牡羊）、おうしざ（金牛）、ふたござ（雙子）、かにざ（巨蟹）、ししざ（獅子）、おとめざ（處女）、てんびんざ（天秤）、さそりざ（天蠍）、いてざ（射手）。</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-morandi-200/70 space-y-1 shadow-sm leading-relaxed">
+              <div class="font-bold text-morandi-800 text-sm mb-1">第2課衔接：これ・それ・あれ</div>
+              <p>指示代名詞（作名詞用）：<strong>これ</strong>（說話者附近）、<strong>それ</strong>（聽話者附近）、<strong>あれ</strong>（遠離雙方）。</p>
+              <p>例：これは わたしの がくせいしょうです（這是我的學生證）。</p>
+              <p>Q: これは なんですか？ → A: つくえです（是桌子）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 模擬考試 (大題 I, II, III, IV) -->
     <section id="sec-exam" class="tab-content hidden">
-      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow border border-morandi-100">
+      <div class="soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
         <div class="border-b border-morandi-200 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
-              <i class="fa-solid fa-file-signature text-morandi-500 mr-2"></i>日語課程期末綜合模擬考
+              <i class="fa-solid fa-file-signature text-morandi-500 mr-2.5"></i>日語課程期末綜合模擬考
             </h2>
             <p class="text-sm text-morandi-600 mt-1">涵蓋清音50音表、P15講義1~50語彙、P28發音相近詞彙與特定講義題型</p>
           </div>
-          <button onclick="resetAllExamParts()" class="px-4 py-2 bg-morandi-100 text-morandi-700 hover:bg-morandi-200 text-sm font-bold rounded-xl transition flex items-center">
+          <button onclick="resetAllExamParts()" class="px-4 py-2 bg-morandi-100 text-morandi-700 hover:bg-morandi-200 text-sm font-bold rounded-xl transition flex items-center shadow-sm">
             <i class="fa-solid fa-rotate mr-1.5"></i>全部重新隨機出題
           </button>
         </div>
 
         <div class="flex flex-wrap gap-2 mb-6">
-          <button onclick="switchExamPart(1)" id="ex-part-btn-1" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition">Ⅰ. 五十音填空</button>
-          <button onclick="switchExamPart(2)" id="ex-part-btn-2" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 transition">Ⅱ. 聽解數字選擇</button>
-          <button onclick="switchExamPart(3)" id="ex-part-btn-3" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 transition">Ⅲ&Ⅳ. 聽寫與錯字改正</button>
+          <button onclick="switchExamPart(1)" id="ex-part-btn-1" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition shadow-sm">Ⅰ. 五十音填空</button>
+          <button onclick="switchExamPart(2)" id="ex-part-btn-2" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition">Ⅱ. 聽解數字選擇</button>
+          <button onclick="switchExamPart(3)" id="ex-part-btn-3" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition">Ⅲ&Ⅳ. 聽寫與錯字改正</button>
         </div>
 
         <!-- 大題 I -->
         <div id="exam-part-1" class="exam-part">
-          <div class="bg-morandi-50 p-4 rounded-xl mb-4 border border-morandi-200 flex justify-between items-center">
+          <div class="bg-morandi-50 p-4 rounded-2xl mb-4 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
               <h3 class="font-bold text-morandi-800 mb-1">Ⅰ 使用平仮名填空 清音５０音表</h3>
               <p class="text-xs text-morandi-600">每次點擊重新出題會隨機變換挖空格子。</p>
             </div>
-            <button onclick="renderExamPart1Table()" class="px-3 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-lg transition">重新隨機挖空</button>
+            <button onclick="renderExamPart1Table()" class="px-3.5 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-xl transition shrink-0">重新隨機挖空</button>
           </div>
-          <div class="overflow-x-auto mb-6">
-            <table class="w-full min-w-[500px] text-center border-collapse bg-white rounded-lg overflow-hidden border border-morandi-200">
+          <div class="overflow-x-auto mb-6 rounded-xl border border-morandi-200">
+            <table class="w-full min-w-[500px] text-center border-collapse bg-white">
               <thead>
-                <tr class="bg-morandi-200 text-morandi-800 text-sm font-bold">
-                  <th class="py-2 border border-morandi-300">段\行</th>
-                  <th class="py-2 border border-morandi-300">あ行</th>
-                  <th class="py-2 border border-morandi-300">か行</th>
-                  <th class="py-2 border border-morandi-300">さ行</th>
-                  <th class="py-2 border border-morandi-300">た行</th>
-                  <th class="py-2 border border-morandi-300">な行</th>
-                  <th class="py-2 border border-morandi-300">は行</th>
-                  <th class="py-2 border border-morandi-300">ま行</th>
-                  <th class="py-2 border border-morandi-300">や行</th>
-                  <th class="py-2 border border-morandi-300">ら行</th>
-                  <th class="py-2 border border-morandi-300">わ行</th>
+                <tr class="bg-morandi-200/90 text-morandi-800 text-sm font-bold">
+                  <th class="py-2.5 border border-morandi-300/70">段\行</th>
+                  <th class="py-2.5 border border-morandi-300/70">あ行</th>
+                  <th class="py-2.5 border border-morandi-300/70">か行</th>
+                  <th class="py-2.5 border border-morandi-300/70">さ行</th>
+                  <th class="py-2.5 border border-morandi-300/70">た行</th>
+                  <th class="py-2.5 border border-morandi-300/70">な行</th>
+                  <th class="py-2.5 border border-morandi-300/70">は行</th>
+                  <th class="py-2.5 border border-morandi-300/70">ま行</th>
+                  <th class="py-2.5 border border-morandi-300/70">や行</th>
+                  <th class="py-2.5 border border-morandi-300/70">ら行</th>
+                  <th class="py-2.5 border border-morandi-300/70">わ行</th>
                 </tr>
               </thead>
               <tbody id="kana-table-body" class="text-base font-medium"></tbody>
             </table>
           </div>
           <div class="flex justify-end space-x-3">
-            <button onclick="checkPart1Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">對答案</button>
+            <button onclick="checkPart1Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">對答案</button>
           </div>
         </div>
 
         <!-- 大題 II -->
         <div id="exam-part-2" class="exam-part hidden">
-          <div class="bg-morandi-50 p-4 rounded-xl mb-6 border border-morandi-200 flex justify-between items-center">
+          <div class="bg-morandi-50 p-4 rounded-2xl mb-6 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
               <h3 class="font-bold text-morandi-800 mb-1">Ⅱ 聽解從選項找正確解答 (請使用數字寫)</h3>
               <p class="text-xs text-morandi-600">每次重新出題會隨機抽取 5 個題目並打散選項順序。</p>
             </div>
-            <button onclick="renderExamPart2Questions()" class="px-3 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-lg transition">重新隨機出題</button>
+            <button onclick="renderExamPart2Questions()" class="px-3.5 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-xl transition shrink-0">重新隨機出題</button>
           </div>
           <div id="part2-questions-container" class="space-y-6"></div>
           <div class="mt-8 flex justify-end">
-            <button onclick="checkPart2Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">交卷 / 對答案</button>
+            <button onclick="checkPart2Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">交卷 / 對答案</button>
           </div>
         </div>
 
         <!-- 大題 III & IV -->
         <div id="exam-part-3" class="exam-part hidden">
-          <div class="bg-morandi-50 p-4 rounded-xl mb-6 border border-morandi-200 flex justify-between items-center">
+          <div class="bg-morandi-50 p-4 rounded-2xl mb-6 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
               <h3 class="font-bold text-morandi-800 mb-1">Ⅲ、Ⅳ 語彙聽寫與錯字改正 (請全部用平假名寫)</h3>
               <p class="text-xs text-morandi-600">每次點擊會從題庫中隨機抽取 5 題進行測驗。</p>
             </div>
-            <button onclick="renderExamPart3Questions()" class="px-3 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-lg transition">重新隨機出題</button>
+            <button onclick="renderExamPart3Questions()" class="px-3.5 py-1.5 bg-morandi-200 hover:bg-morandi-300 text-morandi-800 text-xs font-bold rounded-xl transition shrink-0">重新隨機出題</button>
           </div>
           <div id="part3-questions-container" class="space-y-4"></div>
           <div class="mt-8 flex justify-end">
-            <button onclick="checkPart3Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">交卷 / 對答案</button>
+            <button onclick="checkPart3Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">交卷 / 對答案</button>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- TAB 4: 錯題本與多元測驗模式 -->
+    <!-- TAB 5: 錯題本與多元測驗模式 -->
     <section id="sec-errors" class="tab-content hidden">
-      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow border border-morandi-100">
+      <div class="soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-morandi-200 pb-4 mb-6 gap-4">
           <div>
             <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
-              <i class="fa-solid fa-book-bookmark text-accent-rose mr-2"></i>錯題本 / 錯誤單字筆記
+              <i class="fa-solid fa-book-bookmark text-accent-rose mr-2.5"></i>錯題本 / 錯誤單字筆記
             </h2>
             <p class="text-sm text-morandi-600 mt-1">系統已自動為您紀錄在單字測驗或模擬考中答錯的詞彙。</p>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button onclick="openErrorReviewModal()" id="btn-review-quiz" class="px-4 py-2 bg-morandi-500 text-white text-sm font-bold rounded-xl hover:bg-morandi-600 transition flex items-center shadow">
+            <button onclick="openErrorReviewModal()" id="btn-review-quiz" class="px-4 py-2 bg-morandi-500 text-white text-sm font-bold rounded-xl hover:bg-morandi-600 transition flex items-center shadow-md">
               <i class="fa-solid fa-bolt mr-1.5"></i>開始錯題特訓
             </button>
-            <button onclick="clearAllErrors()" class="px-3 py-2 border border-morandi-300 text-morandi-600 text-sm font-medium rounded-xl hover:bg-morandi-100 transition">
+            <button onclick="clearAllErrors()" class="px-3.5 py-2 border border-morandi-300 bg-white text-morandi-700 text-sm font-medium rounded-xl hover:bg-morandi-100 transition">
               清空錯題
             </button>
           </div>
@@ -324,8 +489,8 @@
         <!-- 錯題卡片清單 -->
         <div id="error-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <!-- 錯題特訓區 (包含模式選擇與測驗介面) -->
-        <div id="error-review-quiz-container" class="hidden max-w-xl mx-auto bg-morandi-50 border border-morandi-200 rounded-2xl p-6 mt-6 shadow-sm">
+        <!-- 錯題特訓區 -->
+        <div id="error-review-quiz-container" class="hidden max-w-xl mx-auto bg-morandi-50/90 border border-morandi-200 rounded-3xl p-6 mt-6 card-shadow">
           
           <!-- 步驟 A: 選擇考法模式 -->
           <div id="review-setup-view">
@@ -336,8 +501,8 @@
             
             <p class="text-xs text-morandi-600 mb-4">請選擇您希望如何練習錯題本中的單字：</p>
 
-            <div class="space-y-3 mb-6">
-              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-xl cursor-pointer hover:border-morandi-400 transition">
+            <div class="space-y-2.5 mb-6">
+              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-2xl cursor-pointer hover:border-morandi-400 transition shadow-sm">
                 <input type="radio" name="review-mode-type" value="jp_to_zh" checked class="text-morandi-500 focus:ring-morandi-400">
                 <div class="ml-3">
                   <span class="font-bold text-sm text-morandi-800 block">日文選中文 (四選一)</span>
@@ -345,7 +510,7 @@
                 </div>
               </label>
 
-              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-xl cursor-pointer hover:border-morandi-400 transition">
+              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-2xl cursor-pointer hover:border-morandi-400 transition shadow-sm">
                 <input type="radio" name="review-mode-type" value="zh_to_jp" class="text-morandi-500 focus:ring-morandi-400">
                 <div class="ml-3">
                   <span class="font-bold text-sm text-morandi-800 block">中文選日文 (四選一)</span>
@@ -353,7 +518,7 @@
                 </div>
               </label>
 
-              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-xl cursor-pointer hover:border-morandi-400 transition">
+              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-2xl cursor-pointer hover:border-morandi-400 transition shadow-sm">
                 <input type="radio" name="review-mode-type" value="audio_to_zh" class="text-morandi-500 focus:ring-morandi-400">
                 <div class="ml-3">
                   <span class="font-bold text-sm text-morandi-800 block">聽語音選中文 (四選一)</span>
@@ -361,7 +526,7 @@
                 </div>
               </label>
 
-              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-xl cursor-pointer hover:border-morandi-400 transition">
+              <label class="flex items-center p-3 bg-white border border-morandi-200 rounded-2xl cursor-pointer hover:border-morandi-400 transition shadow-sm">
                 <input type="radio" name="review-mode-type" value="type_kana" class="text-morandi-500 focus:ring-morandi-400">
                 <div class="ml-3">
                   <span class="font-bold text-sm text-morandi-800 block">平假名聽寫 / 手寫填空</span>
@@ -370,7 +535,7 @@
               </label>
             </div>
 
-            <button onclick="startReviewQuizWithSelectedMode()" class="w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow">
+            <button onclick="startReviewQuizWithSelectedMode()" class="w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">
               開始練習
             </button>
           </div>
@@ -378,12 +543,11 @@
           <!-- 步驟 B: 測驗進行中介面 -->
           <div id="review-play-view" class="hidden">
             <div class="flex justify-between items-center mb-4">
-              <span class="text-xs font-bold text-morandi-500 bg-white px-3 py-1 rounded-full border border-morandi-200" id="review-progress-label">錯題 1 / 5</span>
-              <button onclick="openErrorReviewModal()" class="text-xs text-morandi-500 hover:text-morandi-800 font-bold underline">重選模式</button>
+              <span class="text-xs font-bold text-morandi-600 bg-white px-3 py-1 rounded-full border border-morandi-200" id="review-progress-label">錯題 1 / 5</span>
+              <button onclick="openErrorReviewModal()" class="text-xs text-morandi-600 hover:text-morandi-800 font-bold underline">重選模式</button>
             </div>
 
-            <!-- 題目區域 -->
-            <div class="text-center mb-6 bg-white p-6 rounded-xl border border-morandi-200">
+            <div class="text-center mb-6 bg-white p-6 rounded-2xl border border-morandi-200 shadow-sm">
               <div class="text-xs text-morandi-500 font-medium mb-1" id="review-prompt-text">請選擇正確中文</div>
               <div id="review-main-display" class="text-3xl font-bold text-morandi-800 my-2">--</div>
               <button id="btn-play-review-audio" onclick="playReviewAudio()" class="text-morandi-500 hover:text-morandi-700 text-sm mt-1 inline-flex items-center">
@@ -391,20 +555,18 @@
               </button>
             </div>
 
-            <!-- 選擇題容器 -->
             <div id="review-multiple-choice-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
 
-            <!-- 手寫輸入框容器 -->
             <div id="review-input-container" class="hidden space-y-3">
-              <input type="text" id="review-user-input" placeholder="請輸入平假名 (例: あか)..." class="w-full px-4 py-2.5 rounded-xl border border-morandi-300 focus:outline-none focus:border-morandi-500 text-center font-medium">
-              <button onclick="checkReviewInputAnswer()" class="w-full py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">
+              <input type="text" id="review-user-input" placeholder="請輸入平假名 (例: あか)..." class="w-full px-4 py-2.5 rounded-xl border border-morandi-300 bg-white focus:outline-none focus:border-morandi-500 text-center font-medium">
+              <button onclick="checkReviewInputAnswer()" class="w-full py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow">
                 確認答案
               </button>
             </div>
 
             <div id="review-feedback" class="mt-4 text-center text-sm font-semibold hidden"></div>
 
-            <button id="btn-next-review-q" onclick="nextReviewQuestion()" class="hidden w-full mt-4 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">
+            <button id="btn-next-review-q" onclick="nextReviewQuestion()" class="hidden w-full mt-4 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow">
               下一題
             </button>
           </div>
@@ -416,15 +578,12 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-morandi-800 text-morandi-200 text-center py-4 text-xs mt-auto">
+  <footer class="bg-morandi-800 text-morandi-200 text-center py-4 text-xs mt-auto border-t border-morandi-700">
     <p>日語50音與單字學習系統 &copy; 2026. All rights reserved.</p>
   </footer>
 
   <!-- JavaScript Code Base -->
   <script>
-    /* =========================================================
-       1. DATA STRUCTURES (50音, 講義1~50單字, P28中日音近單字)
-       ========================================================= */
     const KANA_DATA = [
       { h: 'あ', k: 'ア', r: 'a' },  { h: 'い', k: 'イ', r: 'i' },  { h: 'う', k: 'ウ', r: 'u' },  { h: 'え', k: 'エ', r: 'e' },  { h: 'お', k: 'オ', r: 'o' },
       { h: 'か', k: 'カ', r: 'ka' }, { h: 'き', k: 'キ', r: 'ki' }, { h: 'く', k: 'ク', r: 'ku' }, { h: 'け', k: 'ケ', r: 'ke' }, { h: 'こ', k: 'コ', r: 'ko' },
@@ -559,25 +718,16 @@
 
     let currentPart2Questions = [];
     let currentPart3Questions = [];
-
-    /* =========================================================
-       2. GLOBAL STATE & LOCAL STORAGE
-       ========================================================= */
     let kanaTimer = null;
     let kanaTimeLeft = 10;
     let kanaTimerDuration = 10;
-
     let vocabSubMode = 'learn';
     let currentVocabFilter = 'all';
     let quizCurrentList = [];
     let quizIndex = 0;
     let quizScore = 0;
-
     let errorLog = JSON.parse(localStorage.getItem('jp_error_log') || '[]');
 
-    /* =========================================================
-       3. APP INITIALIZATION & NAVIGATION
-       ========================================================= */
     window.addEventListener('DOMContentLoaded', () => {
       updateErrorBadge();
       initKanaQuiz();
@@ -588,20 +738,17 @@
     function switchTab(tabName) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('nav button').forEach(el => {
-        el.classList.remove('bg-morandi-600', 'font-bold');
+        el.classList.remove('bg-morandi-600', 'font-bold', 'shadow-sm');
       });
 
       document.getElementById(`sec-${tabName}`).classList.remove('hidden');
       const activeBtn = document.getElementById(`tab-${tabName}`);
-      if(activeBtn) activeBtn.classList.add('bg-morandi-600', 'font-bold');
+      if(activeBtn) activeBtn.classList.add('bg-morandi-600', 'font-bold', 'shadow-sm');
 
       if(tabName === 'kana') resetKanaQuiz();
       if(tabName === 'errors') renderErrorList();
     }
 
-    /* =========================================================
-       4. TAB 1: 50音隨機倒數測驗
-       ========================================================= */
     function getKanaPool() {
       const type = document.querySelector('input[name="kana-type"]:checked').value;
       const valid = KANA_DATA.filter(k => k.h !== '');
@@ -664,9 +811,6 @@
       speakJapanese(char);
     }
 
-    /* =========================================================
-       5. TAB 2: 單字學習與測驗
-       ========================================================= */
     function setVocabSubMode(mode) {
       vocabSubMode = mode;
       const learnBtn = document.getElementById('subtab-learn');
@@ -675,13 +819,13 @@
       const quizView = document.getElementById('vocab-quiz-view');
 
       if(mode === 'learn') {
-        learnBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition';
-        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition';
+        learnBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition shadow-sm whitespace-nowrap';
+        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition whitespace-nowrap';
         learnView.classList.remove('hidden');
         quizView.classList.add('hidden');
       } else {
-        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition';
-        learnBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition';
+        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition shadow-sm whitespace-nowrap';
+        learnBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition whitespace-nowrap';
         learnView.classList.add('hidden');
         quizView.classList.remove('hidden');
         startVocabQuiz();
@@ -706,13 +850,13 @@
 
       list.forEach(v => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-xl p-4 card-shadow border border-morandi-100 flex flex-col justify-between hover:border-morandi-300 transition';
+        card.className = 'soft-panel rounded-2xl p-4 card-shadow border border-morandi-200/70 flex flex-col justify-between hover:border-morandi-400 transition';
         card.innerHTML = `
           <div>
             <div class="flex justify-between items-start mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-morandi-100 text-morandi-700">${v.category.toUpperCase()}</span>
-              <button onclick="speakJapanese('${v.kana}')" class="text-morandi-500 hover:text-morandi-700">
-                <i class="fa-solid fa-volume-high text-sm"></i>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-100 text-morandi-700 border border-morandi-200/70">${v.category.toUpperCase()}</span>
+              <button onclick="speakJapanese('${v.kana}')" class="w-7 h-7 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center">
+                <i class="fa-solid fa-volume-high text-xs"></i>
               </button>
             </div>
             <div class="text-2xl font-bold text-morandi-800 mb-1">${v.kana}</div>
@@ -733,24 +877,24 @@
       quizScore = 0;
       document.getElementById('vocab-quiz-view').innerHTML = `
         <div class="flex justify-between items-center mb-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-morandi-500 bg-morandi-100 px-3 py-1 rounded-full" id="quiz-count-label">第 1 / 10 題</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-morandi-600 bg-morandi-100 px-3.5 py-1 rounded-full border border-morandi-200" id="quiz-count-label">第 1 / 10 題</span>
           <div class="flex items-center space-x-3">
-            <span class="text-sm font-semibold text-accent-rose" id="quiz-score-label">得分: 0</span>
-            <button onclick="startVocabQuiz()" class="text-xs text-morandi-500 hover:text-morandi-700 font-bold underline">重新出題</button>
+            <span class="text-sm font-bold text-accent-rose" id="quiz-score-label">得分: 0</span>
+            <button onclick="startVocabQuiz()" class="text-xs text-morandi-600 hover:text-morandi-800 font-bold underline">重新出題</button>
           </div>
         </div>
 
-        <div class="bg-morandi-50 border border-morandi-200 rounded-xl p-6 text-center mb-6">
+        <div class="bg-morandi-50 border border-morandi-200 rounded-2xl p-6 text-center mb-6">
           <div class="text-sm text-morandi-500 font-medium mb-1" id="quiz-prompt">請選擇正確的日文拼音</div>
           <div class="text-3xl font-bold text-morandi-800 mb-2" id="quiz-question-main">赤・紅</div>
-          <button onclick="playQuizQuestionAudio()" class="text-morandi-500 hover:text-morandi-700 text-lg">
-            <i class="fa-solid fa-volume-high"></i>
+          <button onclick="playQuizQuestionAudio()" class="w-9 h-9 rounded-full bg-white border border-morandi-200 text-morandi-500 hover:bg-morandi-500 hover:text-white transition inline-flex items-center justify-center">
+            <i class="fa-solid fa-volume-high text-sm"></i>
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="quiz-options-container"></div>
-        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-center font-medium mb-4"></div>
-        <button id="btn-next-vocab-quiz" onclick="nextVocabQuizQuestion()" class="hidden w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">
+        <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-center font-medium mb-4"></div>
+        <button id="btn-next-vocab-quiz" onclick="nextVocabQuizQuestion()" class="hidden w-full py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">
           下一題
         </button>
       `;
@@ -764,7 +908,7 @@
             <i class="fa-solid fa-trophy text-5xl text-accent-amber mb-4"></i>
             <h3 class="text-2xl font-bold text-morandi-800 mb-2">單字測驗完成！</h3>
             <p class="text-lg text-morandi-600 mb-6">您的得分：<span class="font-bold text-accent-rose">${quizScore}</span> / ${quizCurrentList.length * 10}</p>
-            <button onclick="startVocabQuiz()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition">
+            <button onclick="startVocabQuiz()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">
               再次隨機出題
             </button>
           </div>
@@ -792,7 +936,7 @@
       container.innerHTML = '';
       options.forEach(opt => {
         const btn = document.createElement('button');
-        btn.className = 'p-3 bg-morandi-50 border border-morandi-200 rounded-xl text-morandi-800 font-bold hover:bg-morandi-100 transition text-left flex justify-between items-center';
+        btn.className = 'p-3.5 bg-white border border-morandi-200 rounded-xl text-morandi-800 font-bold hover:bg-morandi-100/80 hover:border-morandi-400 transition text-left flex justify-between items-center shadow-sm';
         btn.innerHTML = `<span>${opt.kana}</span> <span class="text-xs text-morandi-400 font-mono">${opt.romaji}</span>`;
         btn.onclick = () => answerVocabQuiz(opt, q, btn);
         container.appendChild(btn);
@@ -805,11 +949,11 @@
 
       if(selected.kana === correct.kana) {
         quizScore += 10;
-        feedback.className = 'p-4 rounded-xl text-center font-medium mb-4 bg-emerald-100 text-emerald-800 border border-emerald-300';
+        feedback.className = 'p-4 rounded-2xl text-center font-medium mb-4 bg-emerald-100/90 text-emerald-800 border border-emerald-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i>答對了！ ${correct.kana} (${correct.romaji})`;
       } else {
         addErrorLog(correct);
-        feedback.className = 'p-4 rounded-xl text-center font-medium mb-4 bg-rose-100 text-rose-800 border border-rose-300';
+        feedback.className = 'p-4 rounded-2xl text-center font-medium mb-4 bg-rose-100/90 text-rose-800 border border-rose-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>答錯了！正確答案是：<strong>${correct.kana}</strong> (${correct.romaji})`;
       }
 
@@ -830,9 +974,6 @@
       if(q) speakJapanese(q.kana);
     }
 
-    /* =========================================================
-       6. TAB 3: 模擬考試 (大題 I, II, III, IV)
-       ========================================================= */
     function switchExamPart(partNum) {
       document.querySelectorAll('.exam-part').forEach(el => el.classList.add('hidden'));
       document.getElementById(`exam-part-${partNum}`).classList.remove('hidden');
@@ -840,9 +981,9 @@
       for(let i=1; i<=3; i++) {
         const btn = document.getElementById(`ex-part-btn-${i}`);
         if(i === partNum) {
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition';
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-500 text-white transition shadow-sm';
         } else {
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 transition';
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition';
         }
       }
     }
@@ -867,26 +1008,26 @@
       
       for(let row=0; row<5; row++) {
         const tr = document.createElement('tr');
-        tr.className = row % 2 === 0 ? 'bg-white' : 'bg-morandi-50';
+        tr.className = row % 2 === 0 ? 'bg-white' : 'bg-morandi-50/70';
         
-        let rowHtml = `<td class="py-2 border border-morandi-200 font-bold text-morandi-600 text-xs">${rows[row]}</td>`;
+        let rowHtml = `<td class="py-2.5 border border-morandi-200 font-bold text-morandi-600 text-xs">${rows[row]}</td>`;
         
         for(let col=0; col<10; col++) {
           const idx = col * 5 + row;
           const item = KANA_DATA[idx];
 
           if(!item || item.h === '') {
-            rowHtml += `<td class="py-2 border border-morandi-200 bg-gray-100"></td>`;
+            rowHtml += `<td class="py-2.5 border border-morandi-200 bg-morandi-100/40"></td>`;
           } else {
             const isBlank = Math.random() < 0.35;
             if(isBlank) {
               rowHtml += `
                 <td class="p-1 border border-morandi-200">
-                  <input type="text" data-ans="${item.h}" class="p1-input w-10 h-8 text-center border border-morandi-300 rounded font-bold text-morandi-800 focus:outline-none focus:border-morandi-500" maxLength="2">
+                  <input type="text" data-ans="${item.h}" class="p1-input w-10 h-8 text-center border border-morandi-300 rounded-lg font-bold text-morandi-800 bg-white focus:outline-none focus:border-morandi-500" maxLength="2">
                 </td>
               `;
             } else {
-              rowHtml += `<td class="py-2 border border-morandi-200 font-bold text-morandi-700">${item.h}</td>`;
+              rowHtml += `<td class="py-2.5 border border-morandi-200 font-bold text-morandi-700">${item.h}</td>`;
             }
           }
         }
@@ -903,9 +1044,9 @@
         const val = input.value.trim();
         if(val === ans) {
           correct++;
-          input.className = 'p1-input w-10 h-8 text-center border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold rounded';
+          input.className = 'p1-input w-10 h-8 text-center border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold rounded-lg';
         } else {
-          input.className = 'p1-input w-10 h-8 text-center border-2 border-rose-500 bg-rose-50 text-rose-800 font-bold rounded';
+          input.className = 'p1-input w-10 h-8 text-center border-2 border-rose-500 bg-rose-50 text-rose-800 font-bold rounded-lg';
         }
       });
       alert(`五十音測驗對答案完成！得分：${correct} / ${inputs.length}`);
@@ -933,21 +1074,21 @@
         q.correctNum = (opts.indexOf(q.correct) + 1).toString();
 
         const div = document.createElement('div');
-        div.className = 'p-5 bg-white rounded-xl border border-morandi-200 card-shadow';
+        div.className = 'p-5 bg-white rounded-2xl border border-morandi-200/80 card-shadow';
         div.innerHTML = `
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
             <div class="flex items-center space-x-3">
               <span class="font-bold text-morandi-800 text-lg">第 ${idx+1} 題</span>
-              <button onclick="speakJapanese('${q.kana}')" class="px-3 py-1 bg-morandi-100 hover:bg-morandi-200 text-morandi-700 text-xs font-bold rounded-lg flex items-center transition">
+              <button onclick="speakJapanese('${q.kana}')" class="px-3 py-1 bg-morandi-100 hover:bg-morandi-200 text-morandi-700 text-xs font-bold rounded-xl flex items-center transition">
                 <i class="fa-solid fa-volume-high mr-1.5 text-morandi-500"></i>播放發音
               </button>
             </div>
             <div class="flex items-center space-x-2">
               <label class="text-sm font-medium text-morandi-700">請填數字答案：</label>
-              <input type="text" id="p2-ans-${idx}" class="w-16 px-3 py-1 text-center border border-morandi-300 rounded-lg font-bold text-morandi-800 focus:outline-none focus:border-morandi-500" placeholder="1-5">
+              <input type="text" id="p2-ans-${idx}" class="w-16 px-3 py-1 text-center border border-morandi-300 rounded-xl font-bold text-morandi-800 focus:outline-none focus:border-morandi-500" placeholder="1-5">
             </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-medium text-morandi-600 bg-morandi-50 p-3 rounded-lg border border-morandi-100">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-medium text-morandi-600 bg-morandi-50 p-3 rounded-xl border border-morandi-100">
             ${q.shuffledOptions.map((opt, oIdx) => `<div>${oIdx+1}. ${opt}</div>`).join('')}
           </div>
           <div id="p2-feedback-${idx}" class="mt-2 text-xs font-bold hidden"></div>
@@ -982,7 +1123,7 @@
 
       currentPart3Questions.forEach((q, idx) => {
         const div = document.createElement('div');
-        div.className = 'p-4 bg-white rounded-xl border border-morandi-200 card-shadow flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3';
+        div.className = 'p-4 bg-white rounded-2xl border border-morandi-200/80 card-shadow flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3';
         div.innerHTML = `
           <div class="flex-grow">
             <div class="flex items-center space-x-2">
@@ -993,7 +1134,7 @@
             </div>
           </div>
           <div class="w-full sm:w-auto flex items-center space-x-2">
-            <input type="text" id="p3-ans-${idx}" placeholder="全平假名..." class="w-full sm:w-48 px-3 py-1.5 border border-morandi-300 rounded-lg font-bold text-morandi-800 text-sm focus:outline-none focus:border-morandi-500">
+            <input type="text" id="p3-ans-${idx}" placeholder="全平假名..." class="w-full sm:w-48 px-3 py-1.5 border border-morandi-300 rounded-xl font-bold text-morandi-800 text-sm focus:outline-none focus:border-morandi-500">
             <span id="p3-feedback-${idx}" class="text-xs font-bold hidden whitespace-nowrap"></span>
           </div>
         `;
@@ -1019,9 +1160,6 @@
       });
     }
 
-    /* =========================================================
-       7. TAB 4: 錯題本與自訂多元考法特訓
-       ========================================================= */
     function addErrorLog(wordObj) {
       if(!wordObj || !wordObj.kana) return;
       const existing = errorLog.find(item => item.kana === wordObj.kana);
@@ -1071,7 +1209,7 @@
       if(errorLog.length === 0) {
         container.innerHTML = `
           <div class="col-span-full text-center py-12 text-morandi-400">
-            <i class="fa-solid fa-circle-check text-5xl mb-3 opacity-50"></i>
+            <i class="fa-solid fa-circle-check text-5xl mb-3 opacity-60"></i>
             <p class="text-base font-medium">目前沒有任何錯題紀錄，太棒了！</p>
           </div>
         `;
@@ -1083,15 +1221,15 @@
 
       errorLog.forEach(v => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-xl p-4 card-shadow border border-rose-100 flex flex-col justify-between hover:border-rose-300 transition relative overflow-hidden';
+        card.className = 'bg-white rounded-2xl p-4 card-shadow border border-morandi-200/80 flex flex-col justify-between hover:border-accent-rose transition relative overflow-hidden';
         card.innerHTML = `
-          <div class="absolute top-0 right-0 bg-accent-rose text-white text-[10px] px-2 py-0.5 font-bold rounded-bl">
+          <div class="absolute top-0 right-0 bg-accent-rose text-white text-[10px] px-2.5 py-0.5 font-bold rounded-bl-xl">
             錯誤 ${v.count || 1} 次
           </div>
           <div>
             <div class="flex justify-between items-center mb-1">
               <span class="text-2xl font-bold text-morandi-800">${v.kana}</span>
-              <button onclick="speakJapanese('${v.kana}')" class="text-morandi-500 hover:text-morandi-700 mr-12">
+              <button onclick="speakJapanese('${v.kana}')" class="w-7 h-7 rounded-full bg-morandi-50 text-morandi-500 hover:bg-morandi-500 hover:text-white transition flex items-center justify-center mr-12">
                 <i class="fa-solid fa-volume-high text-xs"></i>
               </button>
             </div>
@@ -1110,8 +1248,7 @@
       });
     }
 
-    // 錯題特訓模式控制變數
-    let reviewSelectedMode = 'jp_to_zh'; // 'jp_to_zh' | 'zh_to_jp' | 'audio_to_zh' | 'type_kana'
+    let reviewSelectedMode = 'jp_to_zh';
     let reviewQueue = [];
     let reviewCurrentIdx = 0;
     let reviewCurrentItem = null;
@@ -1140,13 +1277,12 @@
 
     function renderReviewQuestion() {
       if(reviewCurrentIdx >= reviewQueue.length) {
-        // 特訓完畢
         document.getElementById('review-play-view').innerHTML = `
           <div class="text-center py-6">
             <i class="fa-solid fa-circle-check text-5xl text-emerald-500 mb-3"></i>
             <h3 class="text-xl font-bold text-morandi-800 mb-2">錯題特訓完畢！</h3>
             <p class="text-xs text-morandi-600 mb-4">您已經把錯題本的所有單字複習完一遍了。</p>
-            <button onclick="openErrorReviewModal()" class="px-5 py-2 bg-morandi-500 text-white font-bold text-sm rounded-xl hover:bg-morandi-600 transition">
+            <button onclick="openErrorReviewModal()" class="px-5 py-2 bg-morandi-500 text-white font-bold text-sm rounded-xl hover:bg-morandi-600 transition shadow">
               再練一次 / 切換考法
             </button>
           </div>
@@ -1169,7 +1305,6 @@
       mcContainer.classList.add('hidden');
       inputContainer.classList.add('hidden');
 
-      // 根據模式設定題目畫面
       if(reviewSelectedMode === 'jp_to_zh') {
         promptTextEl.innerText = '請看【日文平假名】選擇正確中文意思';
         mainDisplayEl.innerText = reviewCurrentItem.kana;
@@ -1198,12 +1333,10 @@
       }
     }
 
-    // 建立特訓選擇題選項 (看日選中 / 看中選日 / 聽音選中)
     function setupMultipleChoiceOptions(targetField) {
       const mcContainer = document.getElementById('review-multiple-choice-container');
       mcContainer.classList.remove('hidden');
 
-      // 建立選項卡片 (包含正解與從全部單字庫抽出的三個干擾項)
       let opts = [reviewCurrentItem];
       while(opts.length < 4) {
         const randItem = ALL_VOCAB[Math.floor(Math.random() * ALL_VOCAB.length)];
@@ -1215,7 +1348,7 @@
 
       opts.forEach(opt => {
         const btn = document.createElement('button');
-        btn.className = 'p-3 bg-white border border-morandi-200 rounded-xl text-morandi-800 font-bold hover:bg-morandi-100 transition text-center shadow-sm';
+        btn.className = 'p-3 bg-white border border-morandi-200 rounded-xl text-morandi-800 font-bold hover:bg-morandi-100/80 hover:border-morandi-400 transition text-center shadow-sm';
         btn.innerText = opt[targetField];
         btn.onclick = () => answerReviewMultipleChoice(opt, btn);
         mcContainer.appendChild(btn);
@@ -1227,10 +1360,10 @@
       feedback.classList.remove('hidden');
 
       if(selectedOpt.kana === reviewCurrentItem.kana) {
-        feedback.className = 'mt-4 p-3 rounded-xl text-center font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        feedback.className = 'mt-4 p-3 rounded-2xl text-center font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>答對了！ ${reviewCurrentItem.kana} (${reviewCurrentItem.meaning})`;
       } else {
-        feedback.className = 'mt-4 p-3 rounded-xl text-center font-bold bg-rose-100 text-rose-800 border border-rose-300';
+        feedback.className = 'mt-4 p-3 rounded-2xl text-center font-bold bg-rose-100 text-rose-800 border border-rose-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i>答錯了！正解為：${reviewCurrentItem.kana} - ${reviewCurrentItem.meaning}`;
       }
 
@@ -1245,10 +1378,10 @@
       feedback.classList.remove('hidden');
 
       if(input === reviewCurrentItem.kana || (reviewCurrentItem.romaji && input.toLowerCase() === reviewCurrentItem.romaji.toLowerCase())) {
-        feedback.className = 'mt-4 p-3 rounded-xl text-center font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        feedback.className = 'mt-4 p-3 rounded-2xl text-center font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>太棒了，答對了！`;
       } else {
-        feedback.className = 'mt-4 p-3 rounded-xl text-center font-bold bg-rose-100 text-rose-800 border border-rose-300';
+        feedback.className = 'mt-4 p-3 rounded-2xl text-center font-bold bg-rose-100 text-rose-800 border border-rose-300';
         feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i>解答是：${reviewCurrentItem.kana} (${reviewCurrentItem.romaji})`;
       }
 
@@ -1264,9 +1397,6 @@
       if(reviewCurrentItem) speakJapanese(reviewCurrentItem.kana);
     }
 
-    /* =========================================================
-       8. UTILITY: WEB SPEECH API (日語發音)
-       ========================================================= */
     function speakJapanese(text) {
       if (!('speechSynthesis' in window)) {
         alert('您的瀏覽器不支援語音合成功能！');
