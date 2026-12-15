@@ -22,7 +22,7 @@
               200: '#d1c8de',
               300: '#b8a9c9',
               400: '#9f8ab3',
-              500: '#8a7b9b', // 主色
+              500: '#8a7b9b',
               600: '#6e5f80',
               700: '#564966',
               800: '#3f354c',
@@ -53,17 +53,6 @@
     .soft-panel {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #e6e1ee;
-      border-radius: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #b8a9c9;
-      border-radius: 4px;
     }
     .progress-bar-fill {
       transition: width 0.1s linear;
@@ -99,6 +88,9 @@
         <button onclick="switchTab('lesson23')" id="tab-lesson23" class="px-3 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
           <i class="fa-solid fa-layer-group mr-1"></i>2～3課講義
         </button>
+        <button onclick="switchTab('l13-random')" id="tab-l13-random" class="px-3 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
+          <i class="fa-solid fa-shuffle mr-1"></i>1～3課無限出題
+        </button>
         <button onclick="switchTab('exam')" id="tab-exam" class="px-3 py-2 rounded-xl transition duration-200 hover:bg-morandi-600/80">
           <i class="fa-solid fa-file-pen mr-1"></i>模擬考試
         </button>
@@ -130,7 +122,6 @@
           </div>
         </div>
 
-        <!-- 選擇範圍 -->
         <div class="flex flex-wrap justify-center gap-4 mb-6 bg-morandi-50/90 py-2.5 px-4 rounded-2xl border border-morandi-100">
           <label class="inline-flex items-center cursor-pointer">
             <input type="radio" name="kana-type" value="hiragana" checked onchange="resetKanaQuiz()" class="text-morandi-500 focus:ring-morandi-400">
@@ -146,7 +137,6 @@
           </label>
         </div>
 
-        <!-- 卡片區域 -->
         <div class="bg-gradient-to-b from-morandi-50 to-morandi-100/60 border-2 border-morandi-200 rounded-3xl p-8 my-4 relative min-h-[230px] flex flex-col justify-center items-center overflow-hidden shadow-inner">
           <div class="absolute top-0 left-0 right-0 h-2 bg-morandi-200">
             <div id="kana-progress" class="h-full bg-morandi-500 progress-bar-fill" style="width: 100%;"></div>
@@ -162,7 +152,6 @@
           </div>
         </div>
 
-        <!-- 控制按鈕 -->
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <button id="btn-show-romaji" onclick="showRomajiNow()" class="px-5 py-2.5 bg-morandi-200/90 text-morandi-800 font-semibold rounded-xl hover:bg-morandi-300 transition shadow-sm">
             提前顯示拼音
@@ -200,10 +189,8 @@
         </div>
       </div>
 
-      <!-- 子頁面：單字學習卡 -->
       <div id="vocab-learn-view" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
 
-      <!-- 子頁面：單字互動測驗 -->
       <div id="vocab-quiz-view" class="hidden max-w-2xl mx-auto soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
         <div class="flex justify-between items-center mb-4">
           <span class="text-xs font-bold uppercase tracking-wider text-morandi-600 bg-morandi-100 px-3.5 py-1 rounded-full border border-morandi-200" id="quiz-count-label">第 1 / 10 題</span>
@@ -240,7 +227,6 @@
           <p class="text-sm text-morandi-600 mt-1">包含基本句型、否定/疑問句、副詞強調、對話禮儀、所屬「の」與「も」、自我介紹、時代/大學/星座及第2課衔接。</p>
         </div>
 
-        <!-- 1. 基本句型 Aは Bです -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">1</span>
@@ -281,7 +267,6 @@
           </div>
         </div>
 
-        <!-- 2. 形容詞強調、形容詞否定與名詞否定 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">2</span>
@@ -304,11 +289,10 @@
           </div>
         </div>
 
-        <!-- 3. 疑問句「か」與對話文化 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">3</span>
-            疑問句「〜か」、回答與跨文化交流提醒
+            疑問句「か」、回答與跨文化交流提醒
           </h3>
           <p class="text-sm text-morandi-700 leading-relaxed">
             句尾加終助詞 <span class="font-bold text-morandi-600">か</span> 構成疑問句（〜嗎？）。肯定用「はい」、否定用「いいえ」。對方說的話完全正確時可用「<strong>はい、そうです</strong>」。
@@ -331,7 +315,6 @@
           </div>
         </div>
 
-        <!-- 4. 「の」、「も」、敬稱與年齡 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">4</span>
@@ -354,7 +337,6 @@
           </div>
         </div>
 
-        <!-- 5. 大學、星座與第2課衔接 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">5</span>
@@ -391,7 +373,6 @@
           <p class="text-sm text-morandi-600 mt-1">12/16 期末考全平假名範圍：事物指示、選擇疑問句、「の」的用法、この/その/あの/どの、場所指示、どこ/どちら與價格。</p>
         </div>
 
-        <!-- 第2課 1～3 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">1</span>
@@ -414,7 +395,6 @@
           </div>
         </div>
 
-        <!-- 第2課 6 & 7 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">2</span>
@@ -427,7 +407,6 @@
           </div>
         </div>
 
-        <!-- 第3課 1～4 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">3</span>
@@ -449,7 +428,6 @@
           </div>
         </div>
 
-        <!-- 第3課 口語、5～7 -->
         <div class="bg-morandi-50/90 rounded-2xl p-5 border border-morandi-200 space-y-3">
           <h3 class="text-lg font-bold text-morandi-800 flex items-center">
             <span class="w-6 h-6 rounded-full bg-morandi-500 text-white text-xs flex items-center justify-center mr-2">4</span>
@@ -473,7 +451,90 @@
       </div>
     </section>
 
-    <!-- TAB 5: 模擬考試 (大題 I, II, III, IV + 12/16 期末考全平假名聽寫) -->
+    <!-- TAB 4.5: 1～3課無限隨機出題機 -->
+    <section id="sec-l13-random" class="tab-content hidden">
+      <div class="max-w-3xl mx-auto soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-morandi-200 pb-4 mb-6 gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
+              <i class="fa-solid fa-shuffle text-morandi-500 mr-2.5"></i>1～3課 無限隨機出題機
+            </h2>
+            <p class="text-sm text-morandi-600 mt-1">每次抽題自動打亂題目與選項順序，可一直按「隨機下一題」刷到熟為止。</p>
+          </div>
+          <div class="flex items-center gap-2 bg-morandi-100 px-3.5 py-1.5 rounded-xl border border-morandi-200 text-sm font-bold text-morandi-700">
+            <span id="l13-streak-label">連續答對：0</span>
+            <span>·</span>
+            <span id="l13-total-label" class="text-accent-rose">累計答對：0</span>
+          </div>
+        </div>
+
+        <!-- 篩選條件 -->
+        <div class="flex flex-wrap gap-3 mb-6 bg-morandi-50 p-3.5 rounded-2xl border border-morandi-200 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <label for="l13-lesson-filter" class="font-bold text-morandi-700">課別：</label>
+            <select id="l13-lesson-filter" onchange="pickNextL13Question()" class="bg-white border border-morandi-300 rounded-xl px-3 py-1.5 text-morandi-800 font-medium focus:outline-none focus:border-morandi-500">
+              <option value="all">第1～3課全範圍</option>
+              <option value="1">第1課（身分/否定/疑問/の/も/星座）</option>
+              <option value="2">第2課（これ・それ・あれ/どれ/この〜/の）</option>
+              <option value="3">第3課（ここ・そこ・あそこ/どこ・どちら/いくら）</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="l13-qtype-filter" class="font-bold text-morandi-700">題型：</label>
+            <select id="l13-qtype-filter" onchange="pickNextL13Question()" class="bg-white border border-morandi-300 rounded-xl px-3 py-1.5 text-morandi-800 font-medium focus:outline-none focus:border-morandi-500">
+              <option value="all">混合出題（選擇＋全平假名聽寫）</option>
+              <option value="mc">只出選擇題</option>
+              <option value="input">只出全平假名聽寫/填空</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 題目卡片 -->
+        <div class="bg-morandi-50/90 border border-morandi-200 rounded-3xl p-6 mb-6">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <span id="l13-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-morandi-200/80 text-morandi-800">第1課 · 文法與句型</span>
+            <span id="l13-pool-info" class="text-xs text-morandi-500 font-mono">題庫：-- 題</span>
+          </div>
+
+          <div id="l13-prompt" class="text-xl md:text-2xl font-bold text-morandi-800 leading-snug mb-3">--</div>
+
+          <div class="flex items-center gap-3">
+            <button id="l13-audio-btn" onclick="playL13Audio()" class="px-3.5 py-1.5 bg-white border border-morandi-200 rounded-xl text-xs font-bold text-morandi-600 hover:bg-morandi-500 hover:text-white transition shadow-sm flex items-center">
+              <i class="fa-solid fa-volume-high mr-1.5"></i>播放日語發音
+            </button>
+            <span id="l13-subhint" class="text-xs text-morandi-500"></span>
+          </div>
+        </div>
+
+        <!-- 選擇題區 -->
+        <div id="l13-mc-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+        <!-- 全平假名輸入區 -->
+        <div id="l13-input-box" class="hidden space-y-3 mb-5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="l13-user-input" onkeydown="if(event.key==='Enter') checkL13Input()" placeholder="請輸入全平假名作答..." class="flex-grow px-4 py-3 rounded-xl border border-morandi-300 bg-white focus:outline-none focus:border-morandi-500 font-bold text-morandi-800">
+            <button onclick="checkL13Input()" class="px-6 py-3 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow">
+              送出答案
+            </button>
+          </div>
+        </div>
+
+        <!-- 解析回饋 -->
+        <div id="l13-feedback" class="hidden p-4 rounded-2xl text-sm font-medium mb-5"></div>
+
+        <!-- 底部按鈕 -->
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <button onclick="resetL13Stats()" class="px-4 py-2 bg-white border border-morandi-200 text-morandi-600 hover:bg-morandi-100 text-xs font-bold rounded-xl transition">
+            歸零計數
+          </button>
+          <button onclick="pickNextL13Question()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md flex items-center">
+            隨機下一題 <i class="fa-solid fa-shuffle ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 模擬考試 -->
     <section id="sec-exam" class="tab-content hidden">
       <div class="soft-panel rounded-3xl p-6 md:p-8 card-shadow border border-morandi-200/80">
         <div class="border-b border-morandi-200 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -495,7 +556,6 @@
           <button onclick="switchExamPart(4)" id="ex-part-btn-4" class="px-4 py-2 rounded-xl text-sm font-bold bg-morandi-100 text-morandi-700 hover:bg-morandi-200 transition">12/16 全平假名聽寫 (1～3課)</button>
         </div>
 
-        <!-- 大題 I -->
         <div id="exam-part-1" class="exam-part">
           <div class="bg-morandi-50 p-4 rounded-2xl mb-4 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
@@ -529,7 +589,6 @@
           </div>
         </div>
 
-        <!-- 大題 II -->
         <div id="exam-part-2" class="exam-part hidden">
           <div class="bg-morandi-50 p-4 rounded-2xl mb-6 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
@@ -544,7 +603,6 @@
           </div>
         </div>
 
-        <!-- 大題 III & IV -->
         <div id="exam-part-3" class="exam-part hidden">
           <div class="bg-morandi-50 p-4 rounded-2xl mb-6 border border-morandi-200 flex justify-between items-center gap-3">
             <div>
@@ -559,7 +617,6 @@
           </div>
         </div>
 
-        <!-- 12/16 期末考全平假名聽寫 (1～3課) -->
         <div id="exam-part-4" class="exam-part hidden">
           <div class="bg-morandi-50 p-4 rounded-2xl mb-6 border border-morandi-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
@@ -573,7 +630,6 @@
             <button onclick="checkPart4Answers()" class="px-6 py-2.5 bg-morandi-500 text-white font-bold rounded-xl hover:bg-morandi-600 transition shadow-md">交卷 / 全平假名對答案</button>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -585,7 +641,7 @@
             <h2 class="text-2xl font-bold text-morandi-800 flex items-center">
               <i class="fa-solid fa-book-bookmark text-accent-rose mr-2.5"></i>錯題本 / 錯誤單字筆記
             </h2>
-            <p class="text-sm text-morandi-600 mt-1">系統已自動為您紀錄在單字測驗或模擬考中答錯的詞彙。</p>
+            <p class="text-sm text-morandi-600 mt-1">系統已自動為您紀錄在單字測驗、1～3課隨機出題或模擬考中答錯的詞彙。</p>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -598,13 +654,9 @@
           </div>
         </div>
 
-        <!-- 錯題卡片清單 -->
         <div id="error-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <!-- 錯題特訓區 -->
         <div id="error-review-quiz-container" class="hidden max-w-xl mx-auto bg-morandi-50/90 border border-morandi-200 rounded-3xl p-6 mt-6 card-shadow">
-          
-          <!-- 步驟 A: 選擇考法模式 -->
           <div id="review-setup-view">
             <div class="flex justify-between items-center mb-4 border-b border-morandi-200 pb-2">
               <h3 class="font-bold text-morandi-800 text-lg"><i class="fa-solid fa-sliders text-morandi-500 mr-2"></i>選擇錯題特訓考法</h3>
@@ -652,7 +704,6 @@
             </button>
           </div>
 
-          <!-- 步驟 B: 測驗進行中介面 -->
           <div id="review-play-view" class="hidden">
             <div class="flex justify-between items-center mb-4">
               <span class="text-xs font-bold text-morandi-600 bg-white px-3 py-1 rounded-full border border-morandi-200" id="review-progress-label">錯題 1 / 5</span>
@@ -682,7 +733,6 @@
               下一題
             </button>
           </div>
-
         </div>
       </div>
     </section>
@@ -824,6 +874,329 @@
 
     const ALL_VOCAB = [...VOCAB_P15, ...VOCAB_P28, ...VOCAB_L23];
 
+    // 第1～3課 無限隨機題庫
+    const L13_QUESTION_BANK = [
+      // 第1課
+      {
+        lesson: '1', type: 'mc', badge: '第1課 · 助詞は發音',
+        prompt: '句型「わたしは がくせいです」中的助詞「は」，正確讀音是哪一個？',
+        speak: 'わたしは がくせいです',
+        hint: '作主題助詞時不唸 ha',
+        options: ['わ (wa)', 'は (ha)', 'が (ga)', 'の (no)'],
+        answer: 'わ (wa)',
+        explain: '表示主題的助詞「は」唸作「わ (wa)」。',
+        wordObj: { kana: 'わたしは がくせいです', romaji: 'watashi wa gakusei desu', meaning: '我是學生', category: 'l23' }
+      },
+      {
+        lesson: '1', type: 'mc', badge: '第1課 · 形容詞否定',
+        prompt: '「かわいい」改成否定形（不～）是哪一個？',
+        speak: 'かわいくない',
+        hint: 'い形容詞詞尾「い」去「い」加「くない」',
+        options: ['かわいくない', 'かわいいではない', 'かわいくありません', 'かわいない'],
+        answer: 'かわいくない',
+        explain: 'い形容詞「かわいい」去「い」加「くない」→「かわいくない」。',
+        wordObj: VOCAB_L23[0]
+      },
+      {
+        lesson: '1', type: 'mc', badge: '第1課 · 名詞否定',
+        prompt: '「わたしは せんせいです」改成否定形，下列何者正確？',
+        speak: 'わたしは せんせいではありません',
+        hint: '名詞否定用「ではありません」或「じゃありません」',
+        options: ['わたしは せんせいではありません', 'わたしは せんせいくないです', 'わたしは せんせいいいです', 'わたしは せんせいでした'],
+        answer: 'わたしは せんせいではありません',
+        explain: '名詞否定用「ではありません」或口語「じゃありません」。',
+        wordObj: { kana: 'せんせいではありません', romaji: 'sensei dewa arimasen', meaning: '不是老師', category: 'l23' }
+      },
+      {
+        lesson: '1', type: 'mc', badge: '第1課 · 十二星座',
+        prompt: '「かにざ」對應的中文星座是哪一個？',
+        speak: 'かにざ',
+        hint: '蟹（かに）＋ 座（ざ）',
+        options: ['巨蟹座', '雙子座', '獅子座', '天秤座'],
+        answer: '巨蟹座',
+        explain: 'かにざ是巨蟹座；ふたござ是雙子座、ししざ是獅子座、てんびんざ是天秤座。',
+        wordObj: { kana: 'かにざ', romaji: 'kaniza', meaning: '巨蟹座', category: 'l23' }
+      },
+      {
+        lesson: '1', type: 'input', badge: '第1課 · 全平假名聽寫',
+        prompt: '請聽發音並用全平假名寫出：我也是台灣人（例：〜も たいわんじんです）',
+        speak: 'わたしも たいわんじんです',
+        hint: '「也」用助詞「も」',
+        accepted: ['わたしもたいわんじんです', 'わたしも たいわんじんです'],
+        answer: 'わたしも たいわんじんです',
+        explain: '「も」表示「也」：わたしも たいわんじんです。',
+        wordObj: { kana: 'わたしも たいわんじんです', romaji: 'watashi mo taiwanjin desu', meaning: '我也是台灣人', category: 'l23' }
+      },
+      {
+        lesson: '1', type: 'input', badge: '第1課 · 全平假名聽寫',
+        prompt: '請用全平假名寫出：幾歲？（較客氣的說法）',
+        speak: 'おいくつですか',
+        hint: 'お〜ですか',
+        accepted: ['おいくつですか'],
+        answer: 'おいくつですか',
+        explain: '詢問年齡較客氣的說法是「おいくつですか」。',
+        wordObj: { kana: 'おいくつですか', romaji: 'oikutsu desu ka', meaning: '請問幾歲？', category: 'l23' }
+      },
+
+      // 第2課
+      {
+        lesson: '2', type: 'mc', badge: '第2課 · 指示詞與名詞',
+        prompt: '想說「這本記事本是我的」，空格填入哪一個最自然？「（ ）てちょうは わたしのです。」',
+        speak: 'この てちょうは わたしのです',
+        hint: '後面直接接名詞「てちょう」時，用「この・その・あの」',
+        options: ['この', 'これ', 'それ', 'どれ'],
+        answer: 'この',
+        explain: '「この・その・あの・どの」後面必須接名詞；「これ・それ・あれ・どれ」本身作名詞用。',
+        wordObj: VOCAB_L23[12]
+      },
+      {
+        lesson: '2', type: 'mc', badge: '第2課 · どれ用法',
+        prompt: '從三個以上的烤肉定食中選一個，問「哪一個是我的烤肉定食？」，哪一句正確？',
+        speak: 'わたしの やきにくていしょくは どれですか',
+        hint: '「どれ」後面不加「は」',
+        options: ['わたしの やきにくていしょくは どれですか', 'どれは わたしの やきにくていしょくですか', 'どれの やきにくていしょくですか', 'どれが やきにくていしょくは ですか'],
+        answer: 'わたしの やきにくていしょくは どれですか',
+        explain: '「どれ」作疑問詞放在句尾補語位置，且「どれ」後面不加「は」。',
+        wordObj: VOCAB_L23[9]
+      },
+      {
+        lesson: '2', type: 'mc', badge: '第2課 · 選擇疑問句',
+        prompt: '回答選擇疑問句「にほんごの せんせいは、にほんじんですか、たいわんじんですか？」時，應該怎麼答？',
+        speak: 'にほんじんです',
+        hint: '選擇疑問句不回答「はい / いいえ」',
+        options: ['にほんじんです', 'はい、にほんじんです', 'いいえ、たいわんじんです', 'はい、そうです'],
+        answer: 'にほんじんです',
+        explain: 'Aですか、Bですか？屬於選擇疑問句，直接回答正確的一方，不用「はい / いいえ」。',
+        wordObj: { kana: 'にほんじんです', romaji: 'nihonjin desu', meaning: '是日本人', category: 'l23' }
+      },
+      {
+        lesson: '2', type: 'mc', badge: '第2課 · の的用法',
+        prompt: '問「那是誰的皮包？」應該說：',
+        speak: 'それは だれの かばんですか',
+        hint: '誰的＝だれの',
+        options: ['それは だれの かばんですか', 'それは なにの かばんですか', 'それは どれの かばんですか', 'それは どこの かばんですか'],
+        answer: 'それは だれの かばんですか',
+        explain: '問所屬「人」用「だれの」。',
+        wordObj: VOCAB_L23[11]
+      },
+      {
+        lesson: '2', type: 'input', badge: '第2課 · 全平假名聽寫',
+        prompt: '請聽發音並用全平假名寫出：那是汽車的書。',
+        speak: 'それは じどうしゃの ほんです',
+        hint: '汽車＝じどうしゃ，書＝ほん',
+        accepted: ['それはじどうしゃのほんです', 'それは じどうしゃの ほんです'],
+        answer: 'それは じどうしゃの ほんです',
+        explain: '「の」可說明事物內容或所屬：それは じどうしゃの ほんです。',
+        wordObj: VOCAB_L23[10]
+      },
+      {
+        lesson: '2', type: 'input', badge: '第2課 · 全平假名聽寫',
+        prompt: '請用全平假名寫出：這是我的學生證。',
+        speak: 'これは わたしの がくせいしょうです',
+        hint: '學生證＝がくせいしょう',
+        accepted: ['これはわたしのがくせいしょうです', 'これは わたしの がくせいしょうです'],
+        answer: 'これは わたしの がくせいしょうです',
+        explain: '說話者附近事物用「これ」：これは わたしの がくせいしょうです。',
+        wordObj: VOCAB_L23[4]
+      },
+
+      // 第3課
+      {
+        lesson: '3', type: 'mc', badge: '第3課 · 場所與疑問詞',
+        prompt: '問「洗手間在哪裡？」（較客氣/方向說法），下列何者正確？',
+        speak: 'おてあらいは どちらですか',
+        hint: '洗手間＝おてあらい；較客氣可用「どちら」或「どこ」',
+        options: ['おてあらいは どちらですか', 'おてあらいは なんですか', 'おてあらいは だれですか', 'おてあらいは いくらですか'],
+        answer: 'おてあらいは どちらですか',
+        explain: '問場所或方向可用「どこですか」或較鄭重的「どちらですか」。',
+        wordObj: VOCAB_L23[16]
+      },
+      {
+        lesson: '3', type: 'mc', badge: '第3課 · 公司/國家所屬',
+        prompt: '問「公司是哪一家/哪裡的？」（不用「なん」），正確疑問詞是：',
+        speak: 'かいしゃは どちらですか',
+        hint: '問國家、公司、學校所屬或名稱用 どこ / どちら',
+        options: ['どちら（或 どこ）', 'なん', 'だれ', 'いくら'],
+        answer: 'どちら（或 どこ）',
+        explain: '詢問國家、公司、學校所屬或名稱時，使用「どこ / どちら」，不使用「なん」。',
+        wordObj: { kana: 'かいしゃは どちらですか', romaji: 'kaisha wa dochira desu ka', meaning: '公司是哪裡的？', category: 'l23' }
+      },
+      {
+        lesson: '3', type: 'mc', badge: '第3課 · 價格問句',
+        prompt: '想問「請問，這份生魚片定食多少錢？」，空格填入哪一個？「すみません、この さしみていしょくは（ ）ですか？」',
+        speak: 'すみません、この さしみていしょくは いくらですか',
+        hint: '問價格用「いくら」',
+        options: ['いくら', 'どこ', 'どれ', 'だれ'],
+        answer: 'いくら',
+        explain: '詢問價格使用「いくらですか」。',
+        wordObj: VOCAB_L23[19]
+      },
+      {
+        lesson: '3', type: 'mc', badge: '第3課 · 口語與鄭重對照',
+        prompt: '「ここ」對應的口語說法與較鄭重說法分別是：',
+        speak: 'こっち、ここ、こちら',
+        hint: '口語用〜っち，鄭重用〜ちら',
+        options: ['こっち / こちら', 'そっち / そちら', 'あっち / あちら', 'どっち / どちら'],
+        answer: 'こっち / こちら',
+        explain: '口語：こっち／標準：ここ／鄭重：こちら。',
+        wordObj: VOCAB_L23[13]
+      },
+      {
+        lesson: '3', type: 'input', badge: '第3課 · 全平假名聽寫',
+        prompt: '請聽發音並用全平假名寫出：這是哪裡的御茶？',
+        speak: 'これは どこの おちゃですか',
+        hint: '哪裡＝どこ，御茶＝おちゃ',
+        accepted: ['これはどこのおちゃですか', 'これは どこの おちゃですか'],
+        answer: 'これは どこの おちゃですか',
+        explain: '國家/公司＋の＋產品時，疑問詞用「どこ」：これは どこの おちゃですか。',
+        wordObj: VOCAB_L23[17]
+      },
+      {
+        lesson: '3', type: 'input', badge: '第3課 · 全平假名聽寫',
+        prompt: '請用全平假名寫出：這裡是教室。',
+        speak: 'ここは きょうしつです',
+        hint: '這裡＝ここ，教室＝きょうしつ',
+        accepted: ['ここはきょうしつです', 'ここは きょうしつです'],
+        answer: 'ここは きょうしつです',
+        explain: '說話者所在位置用「ここ」：ここは きょうしつです。',
+        wordObj: VOCAB_L23[13]
+      }
+    ];
+
+    let currentL13Question = null;
+    let lastL13Id = null;
+    let l13Streak = 0;
+    let l13TotalCorrect = 0;
+    let l13Answered = false;
+
+    function getFilteredL13Pool() {
+      const lesson = document.getElementById('l13-lesson-filter').value;
+      const qtype = document.getElementById('l13-qtype-filter').value;
+      return L13_QUESTION_BANK.filter(q => {
+        const matchLesson = (lesson === 'all') || (q.lesson === lesson);
+        const matchType = (qtype === 'all') || (q.type === qtype);
+        return matchLesson && matchType;
+      });
+    }
+
+    function pickNextL13Question() {
+      const pool = getFilteredL13Pool();
+      document.getElementById('l13-pool-info').innerText = `符合條件題庫：${pool.length} 題`;
+      l13Answered = false;
+
+      const feedback = document.getElementById('l13-feedback');
+      feedback.classList.add('hidden');
+      feedback.innerHTML = '';
+
+      if (pool.length === 0) {
+        currentL13Question = null;
+        document.getElementById('l13-prompt').innerText = '此篩選組合目前沒有題目，請切換課別或題型。';
+        document.getElementById('l13-mc-box').innerHTML = '';
+        document.getElementById('l13-input-box').classList.add('hidden');
+        return;
+      }
+
+      let candidates = pool.filter(q => q !== currentL13Question);
+      if (candidates.length === 0) candidates = pool;
+      currentL13Question = candidates[Math.floor(Math.random() * candidates.length)];
+
+      document.getElementById('l13-badge').innerText = `${currentL13Question.badge} · ${currentL13Question.type === 'mc' ? '選擇題' : '全平假名聽寫/填空'}`;
+      document.getElementById('l13-prompt').innerText = currentL13Question.prompt;
+      document.getElementById('l13-subhint').innerText = currentL13Question.hint ? `提示：${currentL13Question.hint}` : '';
+
+      const mcBox = document.getElementById('l13-mc-box');
+      const inputBox = document.getElementById('l13-input-box');
+      mcBox.innerHTML = '';
+
+      if (currentL13Question.type === 'mc') {
+        mcBox.classList.remove('hidden');
+        inputBox.classList.add('hidden');
+
+        const shuffledOpts = [...currentL13Question.options].sort(() => 0.5 - Math.random());
+        shuffledOpts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'p-3.5 bg-white border border-morandi-200 rounded-xl text-morandi-800 font-bold hover:bg-morandi-100/80 hover:border-morandi-400 transition text-left shadow-sm';
+          btn.innerText = opt;
+          btn.onclick = () => checkL13MC(opt);
+          mcBox.appendChild(btn);
+        });
+      } else {
+        mcBox.classList.add('hidden');
+        inputBox.classList.remove('hidden');
+        const inp = document.getElementById('l13-user-input');
+        inp.value = '';
+        inp.disabled = false;
+        inp.focus();
+      }
+    }
+
+    function playL13Audio() {
+      if (currentL13Question && currentL13Question.speak) {
+        speakJapanese(currentL13Question.speak);
+      }
+    }
+
+    function checkL13MC(selected) {
+      if (l13Answered || !currentL13Question) return;
+      l13Answered = true;
+      document.querySelectorAll('#l13-mc-box button').forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('l13-feedback');
+      feedback.classList.remove('hidden');
+
+      if (selected === currentL13Question.answer) {
+        l13Streak++;
+        l13TotalCorrect++;
+        feedback.className = 'p-4 rounded-2xl text-sm font-medium mb-5 bg-emerald-100/90 text-emerald-800 border border-emerald-300';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i><strong>答對了！</strong>${currentL13Question.explain}`;
+      } else {
+        l13Streak = 0;
+        addErrorLog(currentL13Question.wordObj);
+        feedback.className = 'p-4 rounded-2xl text-sm font-medium mb-5 bg-rose-100/90 text-rose-800 border border-rose-300';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i><strong>答錯了！</strong>正解：<strong>${currentL13Question.answer}</strong>。${currentL13Question.explain}`;
+      }
+      updateL13StatsUI();
+    }
+
+    function checkL13Input() {
+      if (l13Answered || !currentL13Question) return;
+      const inp = document.getElementById('l13-user-input');
+      const normUser = normalizeKanaInput(inp.value);
+      if (!normUser) return;
+
+      l13Answered = true;
+      inp.disabled = true;
+
+      const feedback = document.getElementById('l13-feedback');
+      feedback.classList.remove('hidden');
+
+      const isMatch = currentL13Question.accepted.some(ans => normalizeKanaInput(ans) === normUser);
+      if (isMatch) {
+        l13Streak++;
+        l13TotalCorrect++;
+        feedback.className = 'p-4 rounded-2xl text-sm font-medium mb-5 bg-emerald-100/90 text-emerald-800 border border-emerald-300';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i><strong>答對了！</strong>正解：<strong>${currentL13Question.answer}</strong>。${currentL13Question.explain}`;
+      } else {
+        l13Streak = 0;
+        addErrorLog(currentL13Question.wordObj);
+        feedback.className = 'p-4 rounded-2xl text-sm font-medium mb-5 bg-rose-100/90 text-rose-800 border border-rose-300';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i><strong>答錯了！</strong>正解：<strong>${currentL13Question.answer}</strong>。${currentL13Question.explain}`;
+      }
+      updateL13StatsUI();
+    }
+
+    function updateL13StatsUI() {
+      document.getElementById('l13-streak-label').innerText = `連續答對：${l13Streak}`;
+      document.getElementById('l13-total-label').innerText = `累計答對：${l13TotalCorrect}`;
+    }
+
+    function resetL13Stats() {
+      l13Streak = 0;
+      l13TotalCorrect = 0;
+      updateL13StatsUI();
+      pickNextL13Question();
+    }
+
     const MASTER_PART2_POOL = [
       { kana: 'げんじゅうみん', correct: '原住民', wordObj: VOCAB_P28[0] },
       { kana: 'れんあい', correct: '戀愛', wordObj: VOCAB_P28[17] },
@@ -920,6 +1293,7 @@
       updateErrorBadge();
       initKanaQuiz();
       renderVocabCards();
+      pickNextL13Question();
       initExamParts();
     });
 
@@ -934,6 +1308,7 @@
       if(activeBtn) activeBtn.classList.add('bg-morandi-600', 'font-bold', 'shadow-sm');
 
       if(tabName === 'kana') resetKanaQuiz();
+      if(tabName === 'l13-random' && !currentL13Question) pickNextL13Question();
       if(tabName === 'errors') renderErrorList();
     }
 
